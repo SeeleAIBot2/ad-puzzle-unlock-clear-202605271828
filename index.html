@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>广告激励解谜小游戏原型</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone-shell" aria-label="竖屏小游戏原型">
+    <canvas id="game" width="390" height="720"></canvas>
+
+    <section class="hud top-hud">
+      <button id="restartBtn" class="round-btn" aria-label="重新开始">↻</button>
+      <div class="level-pill"><span id="levelText">第1关</span><span class="down-arrow">↓</span></div>
+      <div class="progress-pill"><span id="progressText">100%</span></div>
+    </section>
+
+    <section class="goal-card" aria-live="polite">
+      <span class="goal-star">★</span>
+      <span id="goalText">收集 3 / 3</span>
+      <span class="basket-mini">🧺</span>
+    </section>
+
+    <section class="hud bottom-hud" aria-label="广告激励能力">
+      <button class="ad-btn" id="clearBtn"><span class="video-icon">▶</span><b>消除</b></button>
+      <button class="ad-btn primary" id="unlockBtn"><span class="video-icon">▶</span><b>解锁</b></button>
+      <button class="ad-btn" id="shuffleBtn"><span class="video-icon">▶</span><b>打乱</b></button>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="adOverlay" class="ad-overlay" hidden>
+      <div class="ad-panel">
+        <div class="spinner"></div>
+        <h2>广告播放中</h2>
+        <p id="adPlacement">激励视频</p>
+      </div>
+    </div>
+
+    <div id="completeModal" class="complete-modal" hidden>
+      <div class="modal-card">
+        <div class="big-star">★</div>
+        <h1 id="modalTitle">通关成功</h1>
+        <p id="modalDesc">奖励已生效，进入下一关。</p>
+        <button id="modalBtn">继续</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
